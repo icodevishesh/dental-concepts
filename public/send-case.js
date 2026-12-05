@@ -126,7 +126,9 @@
     var delivery = ($('input[name="delivery"]:checked', form) || {}).value || '';
     var digi = $('[data-delivery="digital"]', form), box = $('[data-delivery="box"]', form);
     if (digi) digi.hidden = delivery !== 'digital';
-    if (box) box.hidden = !(delivery === 'ship' || delivery === 'dropoff');
+    if (box) box.hidden = !(delivery === 'ship' || delivery === 'pickup');
+    var pickup = $('[data-delivery="pickup"]', form);
+    if (pickup) pickup.hidden = delivery !== 'pickup';
     var shipOnly = $('[data-ship-only]', form);
     if (shipOnly) shipOnly.hidden = delivery !== 'ship';
   }
@@ -195,7 +197,7 @@
     var sItems = $('#sum-items'); if (sItems) sItems.textContent = labels.length ? labels.join(', ') : 'Nothing selected yet';
     var sTeeth = $('#sum-teeth'); if (sTeeth) sTeeth.textContent = teeth.length ? teeth.join(', ') : '—';
     var sShade = $('#sum-shade'); if (sShade) sShade.textContent = shade || '—';
-    var sendMap = { digital: 'Digital scan' + (files.scans.length ? ' (' + files.scans.length + ')' : ''), ship: 'Shipping in', dropoff: 'Drop-off' };
+    var sendMap = { digital: 'Digital scan' + (files.scans.length ? ' (' + files.scans.length + ')' : ''), ship: 'Shipping in', pickup: 'Pick up' };
     var sSend = $('#sum-send'); if (sSend) sSend.textContent = sendMap[delivery] || '—';
 
     var md = maxDays(), sDays = $('#sum-days'), sNote = $('#sum-days-note');
@@ -222,7 +224,8 @@
 
     // section state
     var boxOk = $$('input[name="box"]:checked', form).length > 0;
-    var sendOk = delivery === 'digital' ? files.scans.length > 0 : (delivery === 'ship' || delivery === 'dropoff') ? boxOk : false;
+    var pickupTime = ($('[name="pickupTime"]', form) || {}).value || '';
+    var sendOk = delivery === 'digital' ? files.scans.length > 0 : delivery === 'ship' ? boxOk : delivery === 'pickup' ? (boxOk && !!pickupTime) : false;
     var state = {
       doctor: doctorOk(),
       making: items.length > 0,
@@ -258,8 +261,10 @@
     fail(!!delivery, 'delivery', 'Tell us how the case will reach us.', $('[data-sec="send"]', form));
     if (delivery === 'digital') fail(files.scans.length > 0, 'scans', 'Add at least one scan file.', $('[data-drop="scans"]', form));
     else err('scans');
-    if (delivery === 'ship' || delivery === 'dropoff') fail($$('input[name="box"]:checked', form).length > 0, 'box', 'Tell us what’s in the box.', $('[data-delivery="box"]', form));
+    if (delivery === 'ship' || delivery === 'pickup') fail($$('input[name="box"]:checked', form).length > 0, 'box', 'Tell us what’s in the box.', $('[data-delivery="box"]', form));
     else err('box');
+    if (delivery === 'pickup') fail(!!(($('[name="pickupTime"]', form) || {}).value || ''), 'pickup', 'Choose a pickup time.', $('[data-delivery="pickup"]', form));
+    else err('pickup');
 
     var sigEl = $('[name="signature"]', form); var sigOk = sigEl.checkValidity();
     sigEl.classList.toggle('is-bad', !sigOk); if (!sigOk) first = first || sigEl;

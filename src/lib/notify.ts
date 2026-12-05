@@ -37,6 +37,7 @@ export async function sendUploadCaseEmails(record: {
   type: string;
   itemLabels?: string[];
   delivery?: string;
+  pickupTime?: string;
   teeth?: string;
   shade?: string;
   needBy?: string;
@@ -44,13 +45,14 @@ export async function sendUploadCaseEmails(record: {
   const deliveryLabels: Record<string, string> = {
     digital: "Digital scan",
     ship: "Shipping it in",
-    dropoff: "Dropping it off",
+    pickup: "Pick up",
   };
   const extra =
     (record.itemLabels && record.itemLabels.length ? `\nMaking: ${record.itemLabels.join(", ")}` : "") +
     (record.teeth ? `\nTeeth: ${record.teeth}` : "") +
     (record.shade ? `\nShade: ${record.shade}` : "") +
     (record.delivery ? `\nSending: ${deliveryLabels[record.delivery] || record.delivery}` : "") +
+    (record.pickupTime ? `\nPickup time: ${record.pickupTime}` : "") +
     (record.needBy ? `\nNeeded by: ${record.needBy}` : "");
 
   await notifyBoth(

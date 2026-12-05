@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
   const photos = formData.getAll("photos").filter((f): f is File => f instanceof File);
 
   const delivery = field("delivery");
-  // A digital case must include at least one scan. Shipped / drop-off cases
+  // A digital case must include at least one scan. Shipped / pickup cases
   // arrive physically, so no file is required.
   if (delivery === "digital" && scans.length === 0) {
     return NextResponse.json({ error: "A digital case needs at least one scan file." }, { status: 400 });
@@ -149,6 +149,7 @@ export async function POST(req: NextRequest) {
     customShade: bool("customShade"),
     photosFlag: bool("photosFlag"),
     delivery,
+    pickupTime: delivery === "pickup" ? field("pickupTime") : "",
     box: list("box"),
     needBy: field("needBy"),
     signature: field("signature"),

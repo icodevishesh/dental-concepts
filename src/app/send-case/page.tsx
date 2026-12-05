@@ -32,7 +32,7 @@ export default function SendCasePage() {
               <span className="sc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.8-8.93A6 6 0 0 1 17.7 8.1 4 4 0 0 1 17 18" /><path d="M12 12v8M8.5 15.5 12 12l3.5 3.5" /></svg></span>
               <span className="sc-card-title">Digital case</span>
               <span className="sc-card-text">Fill in the RX online, pick the teeth and upload your scan. You get a reference number when you&rsquo;re done.</span>
-              <span className="sc-points"><span>Online RX form, about 5 minutes</span><span>iTero, Trios and similar scans</span><span>Shipping or drop-off cases too</span></span>
+              <span className="sc-points"><span>Online RX form, about 5 minutes</span><span>iTero, Trios and similar scans</span><span>Shipping or pickup cases too</span></span>
               <span className="sc-cta">Start a digital case <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
             </button>
             <a className="sc-card is-pdf" href="/assets/digital-rx.pdf" download>
@@ -144,9 +144,14 @@ export default function SendCasePage() {
                     <div className="nc-opts nc-3">
                       <label className="nc-opt is-radio"><input type="radio" name="delivery" value="digital" /><span>Digital scan<small>Upload it here</small></span></label>
                       <label className="nc-opt is-radio"><input type="radio" name="delivery" value="ship" /><span>Shipping it<small>UPS or courier</small></span></label>
-                      <label className="nc-opt is-radio"><input type="radio" name="delivery" value="dropoff" /><span>Dropping it off<small>244 9th Street, SF</small></span></label>
+                      <label className="nc-opt is-radio"><input type="radio" name="delivery" value="pickup" /><span>Pick up<small>We&rsquo;ll collect from your practice</small></span></label>
                     </div>
                     <p className="nc-err" data-err="delivery"></p>
+
+                    <div className="nc-sub-fields" data-delivery="pickup" hidden>
+                      <label className="nc-fld" style={{ maxWidth: 360 }}>Preferred pickup time <i>*</i><input type="datetime-local" name="pickupTime" /><small>When should we collect the case from your practice?</small></label>
+                      <p className="nc-err" data-err="pickup"></p>
+                    </div>
 
                     <div className="nc-sub-fields" data-delivery="digital" hidden>
                       <label className="nc-fld" style={{ maxWidth: 360 }}>Scanner used<select name="scanner"><option value="">Select a scanner</option><option>iTero</option><option>3Shape Trios</option><option>Medit</option><option>Primescan / CEREC</option><option>Carestream</option><option>Other</option></select></label>

@@ -46,7 +46,8 @@ export interface CaseUploadDoc {
   stump?: string;
   customShade?: boolean;
   photosFlag?: boolean;
-  delivery?: string; // "digital" | "ship" | "dropoff"
+  delivery?: string; // "digital" | "ship" | "pickup"
+  pickupTime?: string; // requested pickup date/time when delivery === "pickup"
   box?: string[]; // what's in the physical box
   needBy?: string;
   signature?: string;
