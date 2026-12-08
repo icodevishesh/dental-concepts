@@ -54,16 +54,19 @@
   if (today) today.textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
   /* ---------------------------------------------------------- tooth chart */
-  var toothSvg = '<svg viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2C4.5 2 2.5 4 2.5 7c0 2.5 1 4 1.5 7 .3 1.8.6 3 1.3 3 .9 0 .8-2 1.2-4 .2-1 .5-1.5 1.5-1.5s1.3.5 1.5 1.5c.4 2 .3 4 1.2 4 .7 0 1-1.2 1.3-3 .5-3 1.5-4.5 1.5-7C13.5 4 11.5 2 8 2Z"/></svg>';
   var selected = {}; // toothNumber -> true
   var upperRow = $('.nc-arch[data-row="upper"]', form);
   var lowerRow = $('.nc-arch[data-row="lower"]', form);
   var teethValue = $('#nc-teeth-value', form);
-  function toothBtn(n) {
-    return '<button type="button" class="nc-tooth" data-tooth="' + n + '" aria-pressed="false" aria-label="Tooth ' + n + '">' + toothSvg + '<span>' + n + '</span></button>';
+  // pos = 0..15 across the row; --arc is 0 at the midline, 1 at the molars,
+  // so CSS can bow each arch into a curve.
+  function toothBtn(n, pos) {
+    var d = Math.abs(pos - 7.5);
+    var arc = ((d * d - 0.25) / 56).toFixed(3);
+    return '<button type="button" class="nc-tooth" style="--arc:' + arc + '" data-tooth="' + n + '" aria-pressed="false" aria-label="Tooth ' + n + '"><span>' + n + '</span></button>';
   }
-  if (upperRow) { var u = ''; for (var i = 1; i <= 16; i++) u += toothBtn(i); upperRow.innerHTML = u; }
-  if (lowerRow) { var l = ''; for (var j = 32; j >= 17; j--) l += toothBtn(j); lowerRow.innerHTML = l; }
+  if (upperRow) { var u = ''; for (var i = 1; i <= 16; i++) u += toothBtn(i, i - 1); upperRow.innerHTML = u; }
+  if (lowerRow) { var l = ''; for (var j = 32; j >= 17; j--) l += toothBtn(j, 32 - j); lowerRow.innerHTML = l; }
 
   function teethList() {
     return Object.keys(selected).map(Number).sort(function (a, b) { return a - b; });
